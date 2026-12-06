@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дорожные знаки</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    <style>
+        .tooltip {
+            position: relative;
+        }
+        .tooltip .ui-tooltip {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 1;
+        }
+    </style>
+    <script>
+        $(function () {
+            $(document).tooltip({
+                items: "img",
+                position: {
+                    my: "center top",
+                    at: "center bottom+10",
+                    collision: "flipfit"
+                },
+                content: function () {
+                    var $element = $(this);
+                    if ($element.is("img")) {
+                        return $element.data('hint');
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+</head>
+<body>
+    <p>
+        <img src="img/signs/1_10.svg" alt="Выезд на набережную" width="100" class="tooltip" data-hint="Выезд на набережную">
+        <img src="img/signs/1_15.svg" alt="Скользкая дорога" width="100" class="tooltip" data-hint="Скользкая дорога">
+        <img src="img/signs/1_21.svg" alt="Встречное движение" width="100" class="tooltip" data-hint="Встречное движение">
+        <img src="img/signs/1_27.svg" alt="Дикие животные" width="100" class="tooltip" data-hint="Дикие животные">
+        <img src="img/signs/1_29.svg" alt="Боковой ветер" width="100" class="tooltip" data-hint="Боковой ветер">
+    </p>
+    <p>
+        <img src="img/signs/2_1.svg" alt="Главная дорога" width="100" class="tooltip" data-hint="Главная дорога">
+        <img src="img/signs/2_3_1.svg" alt="Пересечение со второстепенной дорогой" width="100" class="tooltip" data-hint="Пересечение со второстепенной дорогой">
+        <img src="img/signs/2_5.svg" alt="Движение без остановки запрещено" width="100" class="tooltip" data-hint="Движение без остановки запрещено">
+        <img src="img/signs/2_6.svg" alt="Преимущество встречного движения" width="100" class="tooltip" data-hint="Преимущество встречного движения">
+        <img src="img/signs/2_7.svg" alt="Преимущество перед встречным движением" width="100" class="tooltip" data-hint="Преимущество перед встречным движением">
+    </p>
+    <p>
+        <img src="img/signs/3_4.svg" alt="Движение грузовых автомобилей запрещено" width="100" class="tooltip" data-hint="Движение грузовых автомобилей запрещено">
+        <img src="img/signs/3_7.svg" alt="Движение с прицепом запрещено" width="100" class="tooltip" data-hint="Движение с прицепом запрещено">
+        <img src="img/signs/3_10.svg" alt="Движение пешеходов запрещено" width="100" class="tooltip" data-hint="Движение пешеходов запрещено">
+        <img src="img/signs/3_13.svg" alt="Ограничение высоты" width="100" class="tooltip" data-hint="Ограничение высоты">
+        <img src="img/signs/3_19.svg" alt="Разворот запрещен" width="100" class="tooltip" data-hint="Разворот запрещен">
+    </p>
+</body>
+</html>
